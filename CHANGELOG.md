@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.3.0] - 2026-12-04
+### Changed
+- Updated spring-boot-parent from 4.1.2 to 4.2.0
+- Updated spring-cloud-dependencies from 2025.1.4 to 2026.0.0, the release train for Spring Boot 4.2
+- Updated spring-boot-starter-solace-client-config from 3.1.5 to 3.2.0
+- Updated flatten-maven-plugin from 1.9.0 to 1.10.0 and setup-java from 6.2.0 to 6.3.0
+
 ## [6.2.0] - 2026-11-23
 ### Added
 - The request/reply timeout is now also the Solace time-to-live (`solace_timeToLive`) of the messages, so a request nobody answered in time, or a reply that comes too late, no longer waits on a persistent queue to be processed after the requester gave up. A request gets the timeout, kept between 1 ms and ten years; a reply built by the `wrap*` helpers gets the time-to-live of the request. A message that already carries `solace_timeToLive` or `solace_expiration` keeps its own lifetime, because the two must never both be set. ([#84](https://github.com/solacecommunity/spring-cloud-stream-request-reply/issues/84))
